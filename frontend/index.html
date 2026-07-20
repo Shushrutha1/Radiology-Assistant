@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic AI Radiology Assistant | Llama 3 & RAG Chest X-Ray Diagnostics</title>
+    <meta name="description" content="Production-Grade Agentic AI Radiology System for Disease Detection using Chest X-Rays, Llama 3, and Retrieval-Augmented Generation (RAG).">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/frontend/css/styles.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-brain-circuit"></i>
+                </div>
+                <div class="brand-text">
+                    <h2>RadAI Agentic</h2>
+                    <span>Chest X-Ray Assistant</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-view="home">
+                    <i class="fa-solid fa-house"></i> <span>Home Overview</span>
+                </button>
+                <button class="nav-item" data-view="upload">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> <span>Upload X-Ray</span>
+                </button>
+                <button class="nav-item" data-view="prediction" id="nav-prediction" disabled>
+                    <i class="fa-solid fa-microscope"></i> <span>AI Prediction & Grad-CAM</span>
+                </button>
+                <button class="nav-item" data-view="report" id="nav-report" disabled>
+                    <i class="fa-solid fa-file-medical-decls"></i> <span>Radiology Report</span>
+                </button>
+                <button class="nav-item" data-view="chat">
+                    <i class="fa-solid fa-comments-question-check"></i> <span>Patient AI Chat</span>
+                </button>
+                <button class="nav-item" data-view="history">
+                    <i class="fa-solid fa-clock-rotate-left"></i> <span>Scan History</span>
+                </button>
+                <button class="nav-item" data-view="admin">
+                    <i class="fa-solid fa-chart-network"></i> <span>Admin Dashboard</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <span class="pulse-dot"></span>
+                    <span>Llama 3 & FAISS Active</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="top-header">
+                <div class="page-title">
+                    <h1 id="current-view-title">Dashboard Overview</h1>
+                    <p id="current-view-subtitle">Agentic AI-Powered Radiology Decision Support System</p>
+                </div>
+                <div class="header-actions">
+                    <div class="badge-tag">
+                        <i class="fa-solid fa-shield-virus"></i> 8 Diseases Supported
+                    </div>
+                    <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-container">
+                <!-- VIEW 1: HOME OVERVIEW -->
+                <section id="view-home" class="view-panel active">
+                    <div class="hero-banner">
+                        <div class="hero-text">
+                            <span class="hero-badge"><i class="fa-solid fa-sparkles"></i> Autonomous 6-Agent AI System</span>
+                            <h1>Agentic AI Radiology Assistant</h1>
+                            <p>Detect 8 pulmonary diseases from Chest X-Rays with deep learning, retrieve grounded medical literature via FAISS RAG, generate Llama 3 radiology reports, and answer patient queries.</p>
+                            <div class="hero-buttons">
+                                <button class="btn btn-primary" onclick="switchView('upload')">
+                                    <i class="fa-solid fa-upload"></i> Analyze New Chest X-Ray
+                                </button>
+                                <button class="btn btn-outline" onclick="switchView('chat')">
+                                    <i class="fa-solid fa-message-bot"></i> Ask Patient AI Chatbot
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hero-graphic">
+                            <div class="agent-chip-grid">
+                                <div class="agent-card"><i class="fa-solid fa-eye"></i> <span>Validation Agent</span></div>
+                                <div class="agent-card"><i class="fa-solid fa-dna"></i> <span>Detection Agent</span></div>
+                                <div class="agent-card"><i class="fa-solid fa-magnifying-glass-chart"></i> <span>Retrieval Agent</span></div>
+                                <div class="agent-card"><i class="fa-solid fa-brain"></i> <span>Reasoning Agent</span></div>
+                                <div class="agent-card"><i class="fa-solid fa-file-contract"></i> <span>Report Agent</span></div>
+                                <div class="agent-card"><i class="fa-solid fa-user-doctor"></i> <span>Communication Agent</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Target Diseases Grid -->
+                    <div class="section-title">
+                        <h2>Detectable Pathologies (8 Targets)</h2>
+                    </div>
+                    <div class="disease-cards-grid">
+                        <div class="disease-card"><i class="fa-solid fa-lungs-virus"></i> <h3>Pneumonia</h3><p>Alveolar consolidation & fluid infiltration</p></div>
+                        <div class="disease-card"><i class="fa-solid fa-bacteria"></i> <h3>Tuberculosis</h3><p>Apical cavitation & nodular opacity</p></div>
+                        <div class="disease-card"><i class="fa-solid fa-droplet"></i> <h3>Pleural Effusion</h3><p>Pleural space fluid collection & blunting</p></div>
+                        <div class="disease-card"><i class="fa-solid fa-wind"></i> <h3>Pneumothorax</h3><p>Pleural air accumulation & lung collapse</p></div>
+                        <div class="disease-card"><i class="fa-solid fa-heart-pulse"></i> <h3>Cardiomegaly</h3><p>Cardiac silhouette CTR > 50%</p></div>
+                        <div class="disease-card"><i class="fa-solid fa-water-lower"></i> <h3>Pulmonary Edema</h3><p>Interstitial fluid & Kerley B lines</p></div>
+                        <div class="disease-card"><i class="fa-solid fa-lungs"></i> <h3>Atelectasis</h3><p>Lobar collapse & volume loss</p></div>
+                        <div class="disease-card"><i class="fa-solid fa-ribbon"></i> <h3>Lung Cancer</h3><p>Pulmonary nodules & mass lesions</p></div>
+                    </div>
+                </section>
+
+                <!-- VIEW 2: UPLOAD X-RAY -->
+                <section id="view-upload" class="view-panel">
+                    <div class="upload-container">
+                        <div class="dropzone" id="dropzone">
+                            <input type="file" id="file-input" accept="image/*,.dcm" hidden>
+                            <div class="dropzone-content">
+                                <i class="fa-solid fa-cloud-arrow-up dropzone-icon"></i>
+                                <h3>Drag & Drop Chest X-Ray Image</h3>
+                                <p>Supports PNG, JPG, JPEG, TIFF, BMP, DICOM files up to 25MB</p>
+                                <button class="btn btn-secondary" onclick="document.getElementById('file-input').click()">
+                                    Browse Local Files
+                                </button>
+                            </div>
+                            <div id="file-preview-container" class="file-preview-container hidden">
+                                <img id="preview-img" src="" alt="X-Ray Preview">
+                                <div class="preview-info">
+                                    <span id="preview-filename">xray.png</span>
+                                    <span id="preview-filesize">2.4 MB</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patient-id-input"><i class="fa-solid fa-id-card"></i> Patient Identifier ID</label>
+                                <input type="text" id="patient-id-input" placeholder="e.g. PAT-2026-889" value="PAT-1008">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-user-gear"></i> Assigned Radiologist</label>
+                                <input type="text" value="Dr. Alexander Smith (Senior Radiologist)" readonly>
+                            </div>
+                        </div>
+
+                        <!-- Live Quality Validation Feedback Card -->
+                        <div id="validation-card" class="validation-card hidden">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-shield-check"></i> Agent 2 Quality Check</h3>
+                                <span id="val-badge" class="badge">Checking...</span>
+                            </div>
+                            <ul id="val-issues-list" class="issues-list"></ul>
+                            <div class="metrics-grid" id="val-metrics-grid"></div>
+                        </div>
+
+                        <div class="action-bar">
+                            <button class="btn btn-primary btn-large" id="btn-run-analysis" disabled onclick="triggerAgenticWorkflow()">
+                                <i class="fa-solid fa-microscope"></i> Run 6-Agent AI Diagnostic Workflow
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 3: PREDICTION & GRAD-CAM -->
+                <section id="view-prediction" class="view-panel">
+                    <div class="prediction-grid">
+                        <!-- Primary Diagnosis Banner -->
+                        <div class="prediction-banner-card">
+                            <div class="diag-header">
+                                <div>
+                                    <span class="patient-tag" id="res-patient-id">PAT-1008</span>
+                                    <h2 id="res-predicted-disease">Pneumonia</h2>
+                                </div>
+                                <div class="confidence-circle" id="res-conf-circle">
+                                    <span id="res-confidence-percentage">94.5%</span>
+                                    <small>Confidence</small>
+                                </div>
+                            </div>
+                            <div class="quality-strip" id="res-quality-strip">
+                                <i class="fa-solid fa-circle-check"></i> Image Validation Passed (Blur Variance: 142.5 | 512x512)
+                            </div>
+                        </div>
+
+                        <!-- Visual X-Ray & Grad-CAM Heatmap Viewer -->
+                        <div class="visual-card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-eye"></i> Grad-CAM Explainability Heatmap</h3>
+                                <div class="toggle-group">
+                                    <button class="toggle-btn active" id="btn-show-gradcam" onclick="toggleVisualMode('gradcam')">Grad-CAM Heatmap</button>
+                                    <button class="toggle-btn" id="btn-show-original" onclick="toggleVisualMode('original')">Original Radiograph</button>
+                                </div>
+                            </div>
+                            <div class="visual-viewport">
+                                <img id="display-xray-img" src="" alt="Radiograph Display">
+                                <div class="heatmap-legend">
+                                    <span>Low Risk (Blue)</span>
+                                    <div class="legend-gradient"></div>
+                                    <span>High Attention (Red)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Multi-Disease Probability Breakdown -->
+                        <div class="probabilities-card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-chart-bar"></i> Multi-Label Probability Scores</h3>
+                            </div>
+                            <div class="prob-bars-list" id="prob-bars-container">
+                                <!-- Dynamic progress bars populated by app.js -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="panel-bottom-bar">
+                        <button class="btn btn-primary" onclick="switchView('report')">
+                            <i class="fa-solid fa-file-medical"></i> View Generated Radiology Report
+                        </button>
+                    </div>
+                </section>
+
+                <!-- VIEW 4: RADIOLOGY REPORT -->
+                <section id="view-report" class="view-panel">
+                    <div class="report-paper">
+                        <div class="report-header">
+                            <div class="rep-brand">
+                                <h2>CLINICAL RADIOLOGY REPORT</h2>
+                                <p>Autonomous Agentic AI Diagnostic Evaluation</p>
+                            </div>
+                            <div class="rep-meta">
+                                <div><strong>Date:</strong> <span id="rep-date">2026-07-20</span></div>
+                                <div><strong>Patient ID:</strong> <span id="rep-patient-id">PAT-1008</span></div>
+                                <div><strong>Report ID:</strong> <span id="rep-report-id">REP-99211</span></div>
+                            </div>
+                        </div>
+
+                        <hr class="divider">
+
+                        <div class="report-section">
+                            <h3><i class="fa-solid fa-magnifying-glass-pulse"></i> Primary Findings</h3>
+                            <p id="rep-findings">Chest radiograph analysis demonstrates focal air-space consolidation...</p>
+                        </div>
+
+                        <div class="report-section">
+                            <h3><i class="fa-solid fa-notes-medical"></i> Clinical Summary</h3>
+                            <p id="rep-summary">Findings are indicative of active bacterial pneumonia in the lower right lobe...</p>
+                        </div>
+
+                        <div class="report-section">
+                            <h3><i class="fa-solid fa-prescription-bottle-medical"></i> Recommended Treatment Overview</h3>
+                            <p id="rep-treatment">Empiric antibiotic therapy with Amoxicillin/Clavulanate or Levofloxacin...</p>
+                        </div>
+
+                        <div class="report-section">
+                            <h3><i class="fa-solid fa-shield-heart"></i> Precautions & Guidance</h3>
+                            <p id="rep-precautions">Monitor respiratory rate and oxygen saturation. Avoid secondhand smoke...</p>
+                        </div>
+
+                        <div class="report-section">
+                            <h3><i class="fa-solid fa-book-bookmark"></i> Grounded Medical References</h3>
+                            <ul id="rep-references-list" class="ref-list"></ul>
+                        </div>
+
+                        <div class="report-disclaimer-box" id="rep-disclaimer">
+                            AI DIAGNOSTIC DISCLAIMER: Generated by Llama 3 and RAG algorithms for clinical decision support.
+                        </div>
+
+                        <div class="report-actions">
+                            <button class="btn btn-secondary" onclick="window.print()">
+                                <i class="fa-solid fa-print"></i> Print Report
+                            </button>
+                            <button class="btn btn-primary" onclick="switchView('chat')">
+                                <i class="fa-solid fa-comment-medical"></i> Discuss Report with AI Assistant
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 5: PATIENT CHAT ASSISTANT -->
+                <section id="view-chat" class="view-panel">
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <div class="chat-title">
+                                <div class="bot-avatar"><i class="fa-solid fa-user-doctor"></i></div>
+                                <div>
+                                    <h3>Patient Radiology Assistant</h3>
+                                    <p>Ask follow-up questions about your diagnosis, symptoms, or medications</p>
+                                </div>
+                            </div>
+                            <span class="session-tag" id="chat-session-tag">Session: sess_1001</span>
+                        </div>
+
+                        <div class="chat-messages" id="chat-messages-container">
+                            <div class="message-bubble bot">
+                                <div class="bubble-header"><i class="fa-solid fa-robot"></i> Radiology AI Assistant</div>
+                                <div class="bubble-body">Hello! I am your AI Radiology Assistant. You can ask me questions about your X-Ray report, disease symptoms, prescribed treatments, or precautions in plain language.</div>
+                            </div>
+                        </div>
+
+                        <div class="chat-input-bar">
+                            <input type="text" id="chat-input" placeholder="e.g. What is Pneumonia? Is it contagious? What medication is prescribed?" onkeypress="handleChatKeyPress(event)">
+                            <button class="btn btn-primary" id="btn-send-chat" onclick="sendChatMessage()">
+                                <i class="fa-solid fa-paper-plane-top"></i> Send
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 6: SCAN HISTORY -->
+                <section id="view-history" class="view-panel">
+                    <div class="history-table-container">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-clock-rotate-left"></i> Radiology Scan Audit Log</h3>
+                            <button class="btn btn-secondary" onclick="loadScanHistory()"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date & Time</th>
+                                    <th>Patient ID</th>
+                                    <th>Predicted Disease</th>
+                                    <th>Confidence</th>
+                                    <th>Quality Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-tbody">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- VIEW 7: ADMIN DASHBOARD -->
+                <section id="view-admin" class="view-panel">
+                    <div class="admin-grid">
+                        <div class="stat-card">
+                            <i class="fa-solid fa-hospital-user stat-icon"></i>
+                            <div>
+                                <h3 id="stat-total-scans">0</h3>
+                                <span>Total X-Ray Scans Analyzed</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fa-solid fa-file-certificate stat-icon"></i>
+                            <div>
+                                <h3 id="stat-total-reports">0</h3>
+                                <span>Generated Reports</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fa-solid fa-books stat-icon"></i>
+                            <div>
+                                <h3 id="stat-total-docs">19</h3>
+                                <span>RAG Knowledge Chunks</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fa-solid fa-shield-check stat-icon"></i>
+                            <div>
+                                <h3 id="stat-pass-rate">100%</h3>
+                                <span>Quality Pass Rate</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-tables-grid">
+                        <div class="admin-card">
+                            <h3><i class="fa-solid fa-book-medical"></i> RAG Vector Database Entries</h3>
+                            <div class="table-scroll">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Disease</th>
+                                            <th>Category</th>
+                                            <th>Title</th>
+                                            <th>Source Reference</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-docs-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="/static/frontend/js/api.js"></script>
+    <script src="/static/frontend/js/app.js"></script>
+</body>
+</html>

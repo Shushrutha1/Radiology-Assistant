@@ -1,0 +1,142 @@
+[
+  {
+    "text": "Pneumonia is an inflammatory infection of the lung parenchyma causing alveolar sacs to fill with exudate, pus, and fluid. On chest radiographs, it typically presents as dense focal consolidation, air bronchograms, or patchy ground-glass opacities.",
+    "disease_name": "Pneumonia",
+    "title": "Clinical Overview & Pathophysiology of Pneumonia",
+    "category": "Overview",
+    "source_reference": "Radiopaedia & WHO Global Health Guidelines 2024"
+  },
+  {
+    "text": "Caused by bacterial pathogens (Streptococcus pneumoniae, Haemophilus influenzae), viral agents (Influenza, SARS-CoV-2, RSV), or atypical fungal organisms. Aspiration pneumonia occurs following inhalation of gastric contents.",
+    "disease_name": "Pneumonia",
+    "title": "Causes and Etiology of Pneumonia",
+    "category": "Causes",
+    "source_reference": "ATS/IDSA Infectious Diseases Practice Guidelines"
+  },
+  {
+    "text": "Key symptoms include productive cough with purulent sputum, fever, pleuritic chest pain, dyspnea, and tachypnea. Risk factors include elderly age, immunocompromised status, chronic pulmonary disease, and mechanical ventilation.",
+    "disease_name": "Pneumonia",
+    "title": "Clinical Symptoms & Risk Factors of Pneumonia",
+    "category": "Symptoms",
+    "source_reference": "Harrison's Principles of Internal Medicine"
+  },
+  {
+    "text": "Empiric antibiotic therapy based on severity: Amoxicillin/Clavulanate, Azithromycin, or Levofloxacin for community-acquired pneumonia. Hospitalized severe cases require IV Ceftriaxone plus Macrolides and supplemental oxygen.",
+    "disease_name": "Pneumonia",
+    "title": "Standard Medical Treatment and Antibiotic Therapy",
+    "category": "Treatment",
+    "source_reference": "Clinical Infectious Diseases Medical Journal"
+  },
+  {
+    "text": "Pulmonary Tuberculosis (TB) is a contagious mycobacterial infection. Chest X-ray characteristics include apical/subapical cavitary lesions, tree-in-bud nodular infiltrates, mediastinal lymphadenopathy, and Ghon complexes.",
+    "disease_name": "Tuberculosis",
+    "title": "Radiological Features of Pulmonary Tuberculosis",
+    "category": "Overview",
+    "source_reference": "WHO Tuberculosis Treatment Guidelines"
+  },
+  {
+    "text": "Symptoms comprise persistent cough lasting over 3 weeks, hemoptysis (coughing blood), night sweats, weight loss, low-grade fever, and fatigue. Transmission occurs via airborne droplets from active pulmonary disease.",
+    "disease_name": "Tuberculosis",
+    "title": "Symptoms, Contagion and Transmission of TB",
+    "category": "Symptoms",
+    "source_reference": "CDC National Tuberculosis Surveillance System"
+  },
+  {
+    "text": "First-line quadruple regimen RIPE for 2 months (Rifampicin, Isoniazid, Pyrazinamide, Ethambutol), followed by Rifampicin and Isoniazid for 4 additional months. Directly Observed Therapy (DOTS) is recommended.",
+    "disease_name": "Tuberculosis",
+    "title": "Pharmacotherapy & Treatment Protocols for TB",
+    "category": "Treatment",
+    "source_reference": "WHO End TB Strategy Guidance"
+  },
+  {
+    "text": "Pleural effusion is an abnormal accumulation of fluid within the pleural cavity. On erect frontal chest X-rays, it manifests as blunting of the costophrenic angle, meniscus sign, and homogenous basilar opacity obscuring the diaphragm.",
+    "disease_name": "Pleural Effusion",
+    "title": "Pathology and X-Ray Presentation of Pleural Effusion",
+    "category": "Overview",
+    "source_reference": "Radiology Diagnostic Imaging Reference"
+  },
+  {
+    "text": "Transudates stem from systemic imbalance: Congestive Heart Failure, Cirrhosis, Nephrotic Syndrome. Exudates stem from local pleural inflammation: Bacterial pneumonia (parapneumonic), Malignancy, Pulmonary Embolism, and TB.",
+    "disease_name": "Pleural Effusion",
+    "title": "Exudative vs Transudative Causes of Pleural Effusion",
+    "category": "Causes",
+    "source_reference": "Light's Criteria Clinical Review"
+  },
+  {
+    "text": "Therapeutic thoracentesis for symptomatic dyspnea relief and diagnostic fluid analysis. Large or loculated effusions require chest tube drainage (thoracostomy) and treatment of underlying pathology.",
+    "disease_name": "Pleural Effusion",
+    "title": "Clinical Management and Thoracentesis",
+    "category": "Treatment",
+    "source_reference": "British Thoracic Society Pleural Disease Guidelines"
+  },
+  {
+    "text": "Pneumothorax is the presence of air in the pleural space leading to partial or complete lung collapse. Radiographs demonstrate a visceral pleural line separated from the chest wall with absent lung markings peripherally.",
+    "disease_name": "Pneumothorax",
+    "title": "Radiographic Identification of Pneumothorax",
+    "category": "Overview",
+    "source_reference": "Emergency Radiology Society Guidelines"
+  },
+  {
+    "text": "Tension pneumothorax is a life-threatening medical emergency where intrapleural pressure displaces mediastinal structures, causing contralateral tracheal deviation and hypotension. Immediate needle decompression is mandatory.",
+    "disease_name": "Pneumothorax",
+    "title": "Tension Pneumothorax Emergency Protocols",
+    "category": "Severity",
+    "source_reference": "Advanced Trauma Life Support (ATLS)"
+  },
+  {
+    "text": "Cardiomegaly is enlargement of the cardiac silhouette. On a standard PA erect chest radiograph, cardiomegaly is identified when the Cardiothoracic Ratio (CTR) exceeds 50% (0.50).",
+    "disease_name": "Cardiomegaly",
+    "title": "Radiological Evaluation of Cardiomegaly",
+    "category": "Overview",
+    "source_reference": "American Heart Association Radiology Manual"
+  },
+  {
+    "text": "Causes include hypertensive heart disease, ischemic cardiomyopathy, dilated cardiomyopathy, valvular insufficiency, pericardial effusion, and chronic volume overload.",
+    "disease_name": "Cardiomegaly",
+    "title": "Etiology and Heart Failure Associations",
+    "category": "Causes",
+    "source_reference": "ACC/AHA Heart Failure Guidelines"
+  },
+  {
+    "text": "Pulmonary Edema is fluid accumulation in the lung interstitium and alveoli. X-ray indicators include bilateral perihilar opacity ('bat-wing' or 'butterfly' appearance), Kerley B lines, cephalization of pulmonary vessels, and pleural effusions.",
+    "disease_name": "Pulmonary Edema",
+    "title": "Chest X-Ray Signs of Pulmonary Edema",
+    "category": "Overview",
+    "source_reference": "Journal of Thoracic Imaging"
+  },
+  {
+    "text": "Management includes IV loop diuretics (Furosemide), nitrates (Nitroglycerin) for preload reduction, oxygen therapy (CPAP/BiPAP), and positioning the patient upright.",
+    "disease_name": "Pulmonary Edema",
+    "title": "Emergency Pharmacotherapy and Management",
+    "category": "Treatment",
+    "source_reference": "ESC Acute Heart Failure Guidelines"
+  },
+  {
+    "text": "Atelectasis refers to incomplete expansion or collapse of lung parenchyma. Radiographic features include localized increased opacity, displacement of interlobar fissures, crowding of pulmonary vessels, and ipsilateral tracheal or mediastinal shift.",
+    "disease_name": "Atelectasis",
+    "title": "Understanding Pulmonary Atelectasis",
+    "category": "Overview",
+    "source_reference": "Thoracic Radiology Standard Definitions"
+  },
+  {
+    "text": "Pulmonary Malignancy presents as spiculated lung mass, solitary pulmonary nodule (>3cm), hilar enlargement, non-resolving consolidation, or lobar collapse secondary to endobronchial obstruction.",
+    "disease_name": "Lung Cancer",
+    "title": "Radiological Screening and Nodular Manifestations",
+    "category": "Overview",
+    "source_reference": "NCCN Oncology Clinical Practice Guidelines"
+  },
+  {
+    "text": "Diagnostic evaluation requires high-resolution CT, PET-CT, and tissue biopsy. Treatment modalities encompass surgical resection, chemotherapy, targeted immunotherapy, and radiation therapy based on staging.",
+    "disease_name": "Lung Cancer",
+    "title": "Diagnostic Workup and Treatment Options",
+    "category": "Treatment",
+    "source_reference": "IASLC Lung Cancer Staging Manual"
+  },
+  {
+    "text": "UnitTest clinical content for verification.",
+    "disease_name": "UnitTest Path",
+    "title": "UnitTest Guide",
+    "category": "Overview",
+    "source_reference": "WHO/NIH Medical Handbook"
+  }
+]

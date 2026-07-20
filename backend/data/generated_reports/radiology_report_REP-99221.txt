@@ -1,0 +1,39 @@
+================================================================
+           RADAI AGENTIC RADIOLOGY CLINICAL REPORT
+================================================================
+Date: 2026-07-20 19:30:00
+Patient ID: PAT-9002
+Report ID: REP-99221
+
+PRIMARY DIAGNOSIS: Pneumonia
+CONFIDENCE: 95.8%
+QUALITY STATUS: PASSED
+
+----------------------------------------------------------------
+I. RADIOLOGICAL FINDINGS
+----------------------------------------------------------------
+Chest radiograph demonstrates dense right lower lobe consolidation consistent with acute bacterial pneumonia.
+
+----------------------------------------------------------------
+II. CLINICAL SUMMARY
+----------------------------------------------------------------
+Active pulmonary pneumonia infection identified with high confidence.
+
+----------------------------------------------------------------
+III. RECOMMENDED TREATMENT OVERVIEW
+----------------------------------------------------------------
+Oral Amoxicillin/Clavulanate 875mg twice daily for 7 days with adequate hydration.
+
+----------------------------------------------------------------
+IV. PRECAUTIONS & PATIENT GUIDANCE
+----------------------------------------------------------------
+Monitor body temperature and pulse oximetry. Seek immediate care if dyspnea worsens.
+
+----------------------------------------------------------------
+V. MEDICAL REFERENCES
+----------------------------------------------------------------
+- WHO Global Infectious Disease Guidelines
+- IDSA Pneumonia Protocol
+
+DISCLAIMER:
+AI DIAGNOSTIC DISCLAIMER: Generated for decision support.
